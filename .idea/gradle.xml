@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="GradleMigrationSettings" migrationVersion="1" />
+  <component name="GradleSettings">
+    <option name="linkedExternalProjectsSettings">
+      <GradleProjectSettings>
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="gradleHome" value="" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$" />
+            <option value="$PROJECT_DIR$/api-gateway" />
+            <option value="$PROJECT_DIR$/auth-service" />
+            <option value="$PROJECT_DIR$/chatgpt-service" />
+            <option value="$PROJECT_DIR$/content-generation-orchestrator" />
+            <option value="$PROJECT_DIR$/craftai-kafka-dto" />
+            <option value="$PROJECT_DIR$/craftai-security-starter" />
+            <option value="$PROJECT_DIR$/document-orchestrator" />
+            <option value="$PROJECT_DIR$/formatting-service" />
+            <option value="$PROJECT_DIR$/gemini-service" />
+            <option value="$PROJECT_DIR$/notification-service" />
+            <option value="$PROJECT_DIR$/storage-service" />
+            <option value="$PROJECT_DIR$/subscription-service" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+      <GradleProjectSettings>
+        <option name="externalProjectPath" value="$PROJECT_DIR$/api-gateway" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$/api-gateway" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+      <GradleProjectSettings>
+        <option name="externalProjectPath" value="$PROJECT_DIR$/auth-service" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$/auth-service" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+      <GradleProjectSettings>
+        <option name="externalProjectPath" value="$PROJECT_DIR$/chatgpt-service" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$/chatgpt-service" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+      <GradleProjectSettings>
+        <option name="externalProjectPath" value="$PROJECT_DIR$/content-generation-orchestrator" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$/content-generation-orchestrator" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+      <GradleProjectSettings>
+        <option name="externalProjectPath" value="$PROJECT_DIR$/craftai-security-starter" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$/craftai-security-starter" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+      <GradleProjectSettings>
+        <option name="externalProjectPath" value="$PROJECT_DIR$/document-orchestrator" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$/document-orchestrator" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+      <GradleProjectSettings>
+        <option name="externalProjectPath" value="$PROJECT_DIR$/formatting-service" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$/formatting-service" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+      <GradleProjectSettings>
+        <option name="externalProjectPath" value="$PROJECT_DIR$/gemini-service" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$/gemini-service" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+      <GradleProjectSettings>
+        <option name="externalProjectPath" value="$PROJECT_DIR$/storage-service" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$/storage-service" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+      <GradleProjectSettings>
+        <option name="externalProjectPath" value="$PROJECT_DIR$/subscription-service" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$/subscription-service" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+    </option>
+  </component>
+</project>

@@ -1,0 +1,2 @@
+ai.craft.craftaisecuritystarter.autoconfig.JwtSecurityAutoConfiguration
+ai.craft.craftaisecuritystarter.autoconfig.GrpcClientAutoConfiguration

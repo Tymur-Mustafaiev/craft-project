@@ -1,0 +1,17 @@
+rootProject.name = 'craft-project'
+
+include(
+        'api-gateway',
+        'auth-service',
+        'chatgpt-service',
+        'content-generation-orchestrator',
+        'document-orchestrator',
+        'formatting-service',
+        'gemini-service',
+        'storage-service',
+        'notification-service',
+        'subscription-service',
+        // Вспомогательные библиотеки, если они есть и нужны для сборки
+        'craftai-kafka-dto',
+        'craftai-security-starter'
+)

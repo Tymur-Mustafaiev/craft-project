@@ -1,0 +1,14 @@
+spring:
+  cloud:
+    consul:
+      host: consul
+      port: 8500
+
+      # Discovery configuration
+      discovery:
+        prefer-ip-address: true
+        enabled: true
+        register: true
+        health-check-path: /actuator/health
+        health-check-interval: 10s
+        acl-token: ${AUTH_SERVICE_TOKEN}

@@ -1,0 +1,38 @@
+plugins {
+    id 'java'
+    id 'org.gradle.wrapper'
+    id 'maven-publish'
+}
+
+group = 'ai.craft'
+version = '1.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'com.fasterxml.jackson.core:jackson-annotations:2.17.0'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+jar {
+    archiveBaseName = 'craftai-kafka-dto'
+}
+
+
+publishing {
+    repositories {
+        mavenLocal()
+    }
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+        }
+    }
+}

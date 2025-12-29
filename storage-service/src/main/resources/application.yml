@@ -1,0 +1,19 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: storage-service
+
+minio:
+  url: http://minio:9000
+  accessKey: minioadmin
+  secretKey: minioadmin
+  documentBucket: document-bucket
+
+
+app:
+  ai:
+    craft:
+      storage:
+        baseUrl: http://45.90.45.207:8765/api/v1/storage/

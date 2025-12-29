@@ -1,0 +1,84 @@
+spring:
+  application:
+    name: auth-service
+
+  datasource:
+    #    url: jdbc:postgresql://localhost:5433/auth_db
+    url: jdbc:postgresql://auth-db:5432/auth_db
+    username: auth_user
+    password: auth_password
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  data:
+    redis:
+      host: redis
+      port: 6379
+      timeout: 60000
+
+
+  kafka:
+    bootstrap-servers: kafka:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+grpc:
+  client:
+    notification-service:
+      #      address: static://localhost:9991
+      address: static://notification-service:9991
+      negotiationType: plaintext
+
+  server:
+    port: 9090
+    reflection-service-enabled: false
+
+server:
+  port: 8086
+
+
+logging:
+  level:
+    root: INFO
+    org.springframework.security: DEBUG
+    org.springframework.security.oauth2: DEBUG
+    org.springframework.web: DEBUG
+    org.springframework.web.reactive.function.client.WebClient: DEBUG
+
+jwt:
+  public:
+    key:
+      path: classpath:keys/public.pem
+  private:
+    key:
+      path: classpath:keys/private.pem
+  access:
+    token:
+      expiration: 900000
+  refresh:
+    token:
+      expiration: 604800000
+
+app:
+  front:
+    uri: ${FRONTEND_URI:http://localhost:3000}
+  google:
+    client:
+      id: ${GOOGLE_CLIENT_ID}
+      secret: ${GOOGLE_CLIENT_SECRET}
+

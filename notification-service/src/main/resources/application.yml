@@ -1,0 +1,49 @@
+spring:
+  application:
+    name: notification-service
+
+  mail:
+    senders:
+      sender_confirm:
+        host: smtp.gmail.com
+        port: 587
+        username: t20033002@gmail.com
+        password: barb eboe nowc wdih
+
+      sender_notification:
+        host: mail.craft-ai.org
+        port: 465
+        username: notification@craft-ai.org
+        password: developerpassword
+      sender_promo:
+        host: mail.craft-ai.org
+        port: 465
+        username: promo@craft-ai.org
+        password: developerpassword
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+server:
+  port: 8087
+
+project:
+  domain: craft-ai.org
+
+grpc:
+  server:
+    port: 9991
+    reflection-service-enabled: false
+
+twilio:
+  accountSid: dtdtdtdtdt
+  authToken: dtdtdtdtdt
+  phoneNumber: +111111111111
+
+
+logging:
+  level:
+    io.grpc: WARN

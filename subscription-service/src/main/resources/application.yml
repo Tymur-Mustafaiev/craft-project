@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: subscription-service
+
+  datasource:
+    url: jdbc:postgresql://subscription-db:5432/subscription_service
+    username: postgres
+    password: mysecretpassword
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      auto-commit: false
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        default_batch_fetch_size: 50
+        format_sql: true
+        jdbc:
+          lob.non_contextual_creation: true
+
+  kafka:
+    consumer:
+      bootstrap-servers: kafka:9092
+      group-id: document-orchestrator
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.value.default.type: ai.craft.kafka.dto.UserRegistrationData
+
+server:
+  port: 8088
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

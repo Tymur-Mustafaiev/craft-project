@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package ai.craft.authservice.grpc;
+
+service AuthService {
+  rpc GetJwks(GetJwksRequest) returns (GetJwksResponse);
+}
+
+message GetJwksRequest {}
+
+message GetJwksResponse {
+  string jwk_set_json = 1;
+}

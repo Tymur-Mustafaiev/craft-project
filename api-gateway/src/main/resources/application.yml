@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: api-gateway
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+craftai:
+  security:
+    grpc:
+      host: localhost
+      port: 9090
+
+server:
+  port: 8765
+
+logging:
+  level:
+    org.springframework.cloud.gateway: INFO
+    org.springframework.web.cors.reactive: DEBUG

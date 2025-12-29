@@ -1,0 +1,1 @@
+{ "datacenter": "dc1", "acl": { "enabled": true, "default_policy": "deny", "down_policy": "extend-cache", "enable_token_persistence": true }, "addresses": { "http": "0.0.0.0" }, "ports": { "http": 8500 } }

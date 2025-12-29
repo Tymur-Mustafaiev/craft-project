@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: gemini-service
+  mvc:
+    async:
+      request-timeout: 600000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+server:
+  port: 8081
+
+  reactive:
+    session:
+      timeout: 600s
+  tomcat:
+    connection-timeout: 600s
+
+storage:
+  service:
+    url: http://storage-service:8888/api/v1/storage/document
+
+gemini:
+  api:
+    key: ${GEMINI_API_KEY}

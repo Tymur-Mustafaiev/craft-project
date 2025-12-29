@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: content-generation-orchestrator
+  mvc:
+    async:
+      request-timeout: 600000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+server:
+  port: 8083
+  tomcat:
+    async:
+      timeout: 600000
+
+gemini:
+  service:
+    url: http://localhost:8081
+
+chatgpt:
+  service:
+    url: http://localhost:8082
+
+logging:
+  level:
+    ai.craft.contentgenerationorchestrator.service.OrchestrationService: DEBUG

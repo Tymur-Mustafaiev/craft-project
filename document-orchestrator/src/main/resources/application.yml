@@ -1,0 +1,178 @@
+spring:
+  application:
+    name: document-orchestrator
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/document_orchestrator
+    username: postgres
+    password: mysecretpassword
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      auto-commit: false
+
+  jpa:
+    open-in-view: false        # ⛔ отключаем Open Session in View
+    hibernate:
+      ddl-auto: update         # 🔄 Hibernate сам обновляет схему
+    show-sql: true             # 👀 показываем SQL в логах
+    properties:
+      hibernate:
+        default_batch_fetch_size: 50
+        format_sql: true       # 💅 красиво форматирует SQL
+        jdbc:
+          lob:
+            non_contextual_creation: true   # ✅ предотвращает LOB ошибки (важно для byte[])
+
+  web:
+    reactive:
+      timeout: 600s             # максимальное время ожидания для реактивных запросов
+
+  kafka:
+    consumer:
+      bootstrap-servers: kafka:9092
+      group-id: document-orchestrator
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.value.default.type: ai.craft.kafka.dto.UserRegistrationData
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+server:
+  port: 8085
+
+content-generation-orchestrator:
+  url: http://localhost:8083
+
+formatting-service:
+  url: http://localhost:8084
+
+subscription-service:
+  url: http://localhost:8087
+
+llm:
+  primary: gemini
+  secondary: gpt
+
+document:
+  generation:
+    chapterConcurrency: 3
+    sectionConcurrency: 3
+    types:
+      COURSEWORK:
+        description: "Extended coursework (25–35 pages)"
+        minWordsPerSection: 600
+        minCharsPerSection: 2500
+        prompts:
+          ru:
+            section: "Добавь подробные теоретические и практические примеры."
+            introduction: "Напиши введение с целью работы и проблематикой."
+            conclusion: "Сделай вывод по теме."
+          uk:
+            section: "Додай детальні теоретичні та практичні приклади."
+            introduction: "Напиши вступ із метою роботи та проблематикою."
+            conclusion: "Зроби висновок за темою."
+          en:
+            section: "Add detailed theoretical and practical examples."
+            introduction: "Write an introduction with objectives and problem statement."
+            conclusion: "Provide a conclusion for the topic."
+        flattenChapters: false
+
+      ESSAY:
+        description: "Short essay (~300 words)"
+        minWordsPerSection: 300
+        minCharsPerSection: 1500
+        prompts:
+          ru:
+            section: ""
+            introduction: "Напиши эссе на тему: {title}"
+            conclusion: "Сделай вывод по теме эссе."
+          uk:
+            section: ""
+            introduction: "Напиши есе на тему: {title}"
+            conclusion: "Зроби висновок по темі есе."
+          en:
+            section: ""
+            introduction: "Write an essay on the topic: {title}"
+            conclusion: "Provide a conclusion for the essay."
+        flattenChapters: true
+
+      PROJECT:
+        description: "Project (10–20 pages)"
+        minWordsPerSection: 350
+        minCharsPerSection: 2000
+        prompts:
+          ru:
+            section: "Добавь схемы, диаграммы и практические примеры."
+            introduction: "Введи цель проекта."
+            conclusion: "Подведи итог по проекту."
+          uk:
+            section: "Додай схеми, діаграми та практичні приклади."
+            introduction: "Введи мету проєкту."
+            conclusion: "Підведи підсумок проєкту."
+          en:
+            section: "Add diagrams, charts, and practical examples."
+            introduction: "Introduce the project objectives."
+            conclusion: "Summarize the project."
+        flattenChapters: false
+
+      REFERAT:
+        description: "Referat (10–15 pages)"
+        minWordsPerSection: 300
+        minCharsPerSection: 1500
+        prompts:
+          ru:
+            section: "Добавь краткий обзор литературы по теме."
+            introduction: "Напиши введение."
+            conclusion: "Сделай вывод по теме."
+          uk:
+            section: "Додай короткий огляд літератури з теми."
+            introduction: "Напиши вступ."
+            conclusion: "Зроби висновок по темі."
+          en:
+            section: "Add a brief literature review."
+            introduction: "Write the introduction."
+            conclusion: "Provide a conclusion on the topic."
+        flattenChapters: false
+
+      REPORT:
+        description: "Report (10–15 pages)"
+        minWordsPerSection: 300
+        minCharsPerSection: 1500
+        prompts:
+          ru:
+            section: "Добавь краткий обзор литературы и заключение по разделу."
+            introduction: "Напиши введение отчета."
+            conclusion: "Сделай общий вывод по отчету."
+          uk:
+            section: "Додай короткий огляд літератури та висновок по розділу."
+            introduction: "Напиши вступ до звіту."
+            conclusion: "Зроби загальний висновок по звіту."
+          en:
+            section: "Add a brief literature review and conclusion per section."
+            introduction: "Write the report introduction."
+            conclusion: "Provide overall conclusion for the report."
+        flattenChapters: false
+
+      TEXT:
+        description: "Default text (15–20 pages)"
+        minWordsPerSection: 300
+        minCharsPerSection: 1500
+        prompts:
+          ru:
+            section: "Добавь примеры и пояснения."
+            introduction: "Напиши введение."
+            conclusion: "Сделай вывод по теме."
+          uk:
+            section: "Додай приклади та пояснення."
+            introduction: "Напиши вступ."
+            conclusion: "Зроби висновок по темі."
+          en:
+            section: "Add examples and explanations."
+            introduction: "Write the introduction."
+            conclusion: "Provide a conclusion."
+        flattenChapters: false

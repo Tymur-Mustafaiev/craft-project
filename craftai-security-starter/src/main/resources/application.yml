@@ -1,0 +1,5 @@
+grpc:
+  client:
+    auth-service-client:
+      address: static://auth-service:9090
+      negotiationType: plaintext
